@@ -9,10 +9,13 @@ Q="01101221133123322332133112210110"
 D=[(0,1),(2,3),range(4)];M=2**32-1;I=10**9;NB=13000;LIM=0;bl=int.bit_length
 T={};H={};n=0
 class X(Exception):0
+def ck():
+ global n;n+=1
+ if n>LIM:raise X
 def mb(b,i,f,t,c,w):
  b^=1<<(32*i+f);b^=1<<(32*(i+w)+t)
  if c>=0:
-  z=(2,0)[i>1]
+  z=2*(i<2)
   for j in z,z+1:
    if b>>32*j+c&1:b^=1<<(32*j+c);break
  return b
@@ -71,8 +74,7 @@ def ev(b,s):
 def od(m,tm,cp,s):
  m.sort(key=lambda m:I if m[0]==tm else(10**7+m[2]*100+len(m[0])if cp else H.get((s,m[0]),0)),reverse=True)
 def qs(b,s,a,be,pl,nc):
- global n;n+=1
- if n>LIM:raise X
+ ck()
  if nc>=40:return 0
  cp=gc(b,s)
  if not cp:return ev(b,s)if hm(b,s)else-100000+pl
@@ -84,8 +86,7 @@ def qs(b,s,a,be,pl,nc):
   if a>=be:break
  return v
 def se(b,s,d,a,be,pl,nc):
- global n;n+=1
- if n>LIM:raise X
+ ck()
  if nc>=40:return 0
  if d<=0:return qs(b,s,a,be,pl,nc)
  k=b|(s<<128);e=T.get(k);tm=e[3]if e else None
